@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerenciador Mães e Filhos</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      h1,
+      h2 {
+        margin: 8px 0;
+      }
+      section {
+        margin-bottom: 22px;
+      }
+      label {
+        display: block;
+        margin: 6px 0 2px;
+      }
+      input,
+      select,
+      button {
+        padding: 6px;
+        margin-right: 6px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 8px;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+      }
+      tr:hover {
+        background: #fafafa;
+      }
+      .row {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .card {
+        border: 1px solid #ddd;
+        padding: 12px;
+        border-radius: 6px;
+        min-width: 280px;
+      }
+      .muted {
+        color: #666;
+      }
+      .error {
+        color: #b00020;
+      }
+      .ok {
+        color: #0b7;
+      }
+      pre {
+        background: #f7f7f7;
+        padding: 10px;
+        overflow: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Sistema: Mães e Filhos</h1>
+    <p class="muted">
+      Exemplo de CRUD simples consumindo APIs REST do backend.
+    </p>
+
+    <section>
+      <h2>1 Mães</h2>
+      <div class="row">
+        <div class="card">
+          <strong>Listar Mães</strong><br />
+          <button onclick="listarMaes()">Carregar Mães</button>
+          <div id="maes-total" class="muted"></div>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-maes"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <strong>Criar Mãe</strong>
+          <label for="nome-mae">Nome da mãe</label>
+          <input type="text" id="nome-mae" placeholder="Ex.: Ana" />
+          <button onclick="criarMae()">Criar</button>
+          <div id="ret-mae" class="muted"></div>
+        </div>
+
+        <div class="card">
+          <strong>Excluir Mãe</strong>
+          <label for="id-mae-del">ID da mãe</label>
+          <input type="number" id="id-mae-del" placeholder="ID" />
+          <button onclick="deletarMae()">Excluir</button>
+          <div class="muted">
+            Ao excluir a mãe, os filhos serão excluídos (CASCADE).
+          </div>
+          <div id="ret-mae-del" class="muted"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2 Filhos</h2>
+      <div class="row">
+        <div class="card">
+          <strong>Listar Filhos de uma Mãe</strong>
+          <label for="id-mae-filhos">ID da mãe</label>
+          <input type="number" id="id-mae-filhos" placeholder="ID da mãe" />
+          <button onclick="listarFilhos()">Carregar Filhos</button>
+          <div id="filhos-total" class="muted"></div>
+          <table>
+            <thead>
+              <tr>
+                <th>ID Filho</th>
+                <th>Nome</th>
+                <th>ID Mãe</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-filhos"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <strong>Criar Filho</strong>
+          <label for="id-mae-filho-create">ID da mãe</label>
+          <input
+            type="number"
+            id="id-mae-filho-create"
+            placeholder="ID da mãe"
+          />
+          <label for="nome-filho">Nome do filho</label>
+          <input type="text" id="nome-filho" placeholder="Ex.: João" />
+          <button onclick="criarFilho()">Criar</button>
+          <div id="ret-filho" class="muted"></div>
+        </div>
+
+        <div class="card">
+          <strong>Excluir Filho</strong>
+          <label for="id-filho-del">ID do filho</label>
+          <input type="number" id="id-filho-del" placeholder="ID do filho" />
+          <button onclick="deletarFilho()">Excluir</button>
+          <div id="ret-filho-del" class="muted"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Logs</h2>
+      <pre id="log"></pre>
+    </section>
+    
+        <!-- Referência do script.js -->
+    <script src="script.js"></script>
+  </body>
+</html>
